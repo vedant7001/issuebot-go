@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "summary": "All 3 checks passed",
+  "checks": [
+    {
+      "name": "diff_non_empty",
+      "passed": true,
+      "detail": "22 lines in diff"
+    },
+    {
+      "name": "syntax:command.go",
+      "passed": true,
+      "detail": "heuristic OK"
+    },
+    {
+      "name": "conventions:command.go",
+      "passed": true,
+      "detail": "OK"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "number": 2171,
+  "title": "Command.SetOutput deprecation comment not detected by pkg.go.dev and tooling",
+  "body": "The `SetOutput` method on `Command` has a deprecation comment, but it is missing a blank line before the `Deprecated:` paragraph.\n\nPer the Go documentation guidelines (https://go.dev/wiki/Deprecated):\n\n> To signal that an identifier should not be used, add a paragraph to its doc comment that begins with `Deprecated:` followed by some information about the deprecation.\n\nAnd per https://go.dev/doc/comment#paragraphs, a new paragraph requires a blank line above it.\n\nWithout the blank line, tools including `pkg.go.dev` do not recognise the deprecation marker, so the function does not appear as deprecated in the documentation.\n\nThe fix is to add a blank line before the `// Deprecated:` line in the doc comment for `SetOutput` (and any other affected methods).",
+  "labels": ["kind/bug", "good first issue"],
+  "state": "closed",
+  "comments": [
+    {
+      "author": "marckhouzam",
+      "body": "Good catch! This is indeed a valid issue. A blank line is required before `Deprecated:` for Go tooling to pick it up correctly. Please go ahead and submit a fix."
+    }
+  ],
+  "url": "https://github.com/spf13/cobra/issues/2171",
+  "repo": "spf13/cobra"
+}

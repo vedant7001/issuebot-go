@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+
+# Agent outputs (these can be large; commit only intentional sample_outputs)
+output/
+results/
+
+# OS
+.DS_Store
+Thumbs.db

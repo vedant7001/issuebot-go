@@ -1,0 +1,17 @@
+{
+  "problem_summary": "The SetOutput method (and related output methods) on cobra.Command have deprecation comments that are missing a blank line before the 'Deprecated:' paragraph. The Go documentation spec requires a blank line to separate paragraphs, so without it tools like pkg.go.dev and gopls do not recognise the deprecation marker and the functions are not shown as deprecated in documentation or IDEs.",
+  "relevant_files": [
+    "command.go"
+  ],
+  "fix_approach": "1. Open command.go and locate every doc comment that contains a '// Deprecated:' line.\n2. For each one, check whether the line immediately above it is a blank comment line ('// ').\n3. If the blank line is missing, insert '// ' on the line directly above '// Deprecated:'.\n4. Affected methods include at minimum: SetOutput, Output, and OutOrStdout — verify all occurrences with a search for 'Deprecated:' in the file.\n5. Make no other changes to the file.",
+  "acceptance_criteria": [
+    "Every '// Deprecated:' paragraph in command.go is preceded by a blank comment line ('// ')",
+    "pkg.go.dev (or godoc locally) renders SetOutput as deprecated after the change",
+    "All existing tests pass without modification",
+    "The diff touches only blank-line insertions in doc comments"
+  ],
+  "risk_notes": "This is a comment-only change — no runtime behaviour is affected. The only risk is missing one of the Deprecated: occurrences; grep for all of them before submitting.",
+  "file_snippets": {
+    "command.go": "// Copyright 2013-2023 The Cobra Authors\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// ...\n\npackage cobra\n\nimport (\n\t\"bytes\"\n\t\"context\"\n\t\"fmt\"\n\t\"io\"\n\t\"os\"\n\t\"path/filepath\"\n\t\"sort\"\n\t\"strings\"\n\n\t\"github.com/spf13/pflag\"\n)\n\n// Command is just that, a command for your application.\ntype Command struct {\n\t// Use is the one-line usage message.\n\tUse string\n\t// ...\n}\n\n// SetOutput sets the destination for usage and error messages.\n// If output is nil, os.Stderr is used.\n// Deprecated: Use SetOut and/or SetErr instead\nfunc (c *Command) SetOutput(output io.Writer) {\n\tc.outWriter = output\n\tc.errWriter = output\n}\n\n// Output returns the destination for usage and error messages.\n// Deprecated: Use OutOrStdout and/or ErrOrStderr instead\nfunc (c *Command) Output() io.Writer {\n\tif c.outWriter == nil {\n\t\treturn os.Stderr\n\t}\n\treturn c.outWriter\n}"
+  }
+}
